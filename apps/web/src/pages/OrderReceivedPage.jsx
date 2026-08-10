@@ -9,12 +9,14 @@ const PACKAGES = {
     price: '$20',
     delivery: '48 hours',
     payoneerLink: 'https://link.payoneer.com/Token?t=7F83BBEE046F4AB3B8A27A9C06F937CE&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-eye-catching-promotion-poster-design-social-print-2086457474462108149?ref=project_share',
   },
   'banner-design': {
     name: 'Banner Design Package',
     price: '$20',
     delivery: '2–3 days',
     payoneerLink: 'https://link.payoneer.com/Token?t=652718AC5C65470F9A7A91F087928673&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-a-print-ready-billboard-or-large-format-design-for-your-business-2078781498614947974?ref=project_share',
   },
   'logo-design': {
     name: 'Logo Design Package',
@@ -27,6 +29,7 @@ const PACKAGES = {
     price: '$29',
     delivery: '3–5 days',
     payoneerLink: 'https://link.payoneer.com/Token?t=70F9E889E35C4014ABBF1DC12E553DB6&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-a-restaurant-menu-design-ready-for-print-dain-s-fast-food-2079503514807451221?ref=project_share',
   },
   'website-design': {
     name: 'Website Design Package',
@@ -39,12 +42,14 @@ const PACKAGES = {
     price: '$60',
     delivery: '7–10 days',
     payoneerLink: 'https://link.payoneer.com/Token?t=196DEB4930704FEC92430D2E97007B3B&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-a-complete-marketing-design-bundle-that-covers-all-your-promotional-needs-2086466655217480365?ref=project_share',
   },
   'full-branding': {
     name: 'Full Branding Package',
     price: '$100',
     delivery: '10–14 days',
     payoneerLink: 'https://link.payoneer.com/Token?t=B3274606B1AD40B3A602352782B20DC5&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-complete-brand-identity-for-your-business-2086473209180321288?ref=project_share',
   },
 };
 
@@ -109,7 +114,7 @@ export default function OrderReceivedPage() {
               <h3 className="text-sm font-bold text-[#042C53] uppercase tracking-wider mb-4">What Happens Next</h3>
               <ol className="flex flex-col gap-4">
                 {[
-                  { icon: <CreditCard className="w-5 h-5" />, title: 'Complete Your Payment', desc: 'Pay via Payoneer using the button below to confirm your order.' },
+                  { icon: <CreditCard className="w-5 h-5" />, title: 'Complete Your Payment', desc: pkg.upworkLink ? 'Complete your order on Upwork using the button below to confirm.' : 'Pay via Payoneer using the button below to confirm your order.' },
                   { icon: <CheckCircle2 className="w-5 h-5" />, title: 'We Confirm & Start', desc: "Once payment is confirmed, we'll send you a confirmation email and begin work." },
                   { icon: <Mail className="w-5 h-5" />, title: 'Receive Your Design', desc: `Your completed design will be delivered within ${pkg.delivery} to your email.` },
                 ].map((step, i) => (
@@ -128,13 +133,13 @@ export default function OrderReceivedPage() {
 
             {/* Pay button */}
             <a
-              href={pkg.payoneerLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-4 rounded-xl font-bold uppercase tracking-wider bg-[hsl(var(--primary))] text-white hover:brightness-110 transition-all duration-300 flex items-center justify-center gap-2 text-base mb-4 block text-center"
+            href={pkg.upworkLink || pkg.payoneerLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-4 rounded-xl font-bold uppercase tracking-wider bg-[hsl(var(--primary))] text-white hover:brightness-110 transition-all duration-300 flex items-center justify-center gap-2 text-base mb-4 block text-center"
             >
-              <CreditCard className="w-5 h-5" />
-              Pay {pkg.price} via Payoneer
+            <CreditCard className="w-5 h-5" />
+            {pkg.upworkLink ? `Order ${pkg.price} on Upwork` : `Pay ${pkg.price} via Payoneer`}
             </a>
 
             {/* Contact */}

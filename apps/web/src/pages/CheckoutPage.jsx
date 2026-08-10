@@ -178,6 +178,7 @@ const PACKAGES = {
       { step: '03', title: 'Full Brand Delivery', desc: 'Logo, stationery, social kit, and guidelines — all delivered.' },
     ],
     paymentLink: 'https://link.payoneer.com/Token?t=1950934E01514BD1886F70C46F568B82&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-complete-brand-identity-for-your-business-2086473209180321288?ref=project_share',
     isContact: false,
   },
   'menu-design': {
@@ -206,6 +207,7 @@ const PACKAGES = {
       { step: '03', title: 'Print-Ready Delivery', desc: 'Receive print-ready PDF and editable source files.' },
     ],
     paymentLink: 'https://link.payoneer.com/Token?t=770F0E2DEB7647B9B65DF7FA9149BB3A&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-a-restaurant-menu-design-ready-for-print-dain-s-fast-food-2079503514807451221?ref=project_share',
     isContact: false,
   },
   'promotion-poster': {
@@ -234,6 +236,7 @@ const PACKAGES = {
       { step: '03', title: 'Poster Ready', desc: 'High-resolution files ready for print and social in 48 hours.' },
     ],
     paymentLink: 'https://link.payoneer.com/Token?t=12E4899E323F4CFFB1B8D41503734C34&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-eye-catching-promotion-poster-design-social-print-2086457474462108149?ref=project_share',
     isContact: false,
   },
   'banner-design': {
@@ -262,6 +265,7 @@ const PACKAGES = {
       { step: '03', title: 'Banners Delivered', desc: 'All sizes exported in PNG + editable source files.' },
     ],
     paymentLink: 'https://link.payoneer.com/Token?t=4155163082084DA49C9F12A645D3B4E6&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-a-print-ready-billboard-or-large-format-design-for-your-business-2078781498614947974?ref=project_share',
     isContact: false,
   },
   bundle: {
@@ -292,6 +296,7 @@ const PACKAGES = {
       { step: '03', title: 'Full Kit Delivered', desc: 'All posters, banners, and social kit files — complete and ready.' },
     ],
     paymentLink: 'https://link.payoneer.com/Token?t=37353B26AD684635A0E200AC8C456F2F&src=pl',
+    upworkLink: 'https://www.upwork.com/services/product/design-a-complete-marketing-design-bundle-that-covers-all-your-promotional-needs-2086466655217480365?ref=project_share',
     isContact: false,
   },
   'website-design': {
@@ -332,7 +337,7 @@ function CheckoutPage() {
   if (!pkg) return <Navigate to="/pricing" replace />;
 
   const metaTitle = `Order ${pkg.name} Package — ${pkg.price} | Rajput Designs Studio`;
-  const metaDesc = `${pkg.description} Secure checkout via Payoneer. ${pkg.deliveryDays} delivery, ${pkg.revisions} included.`;
+  const metaDesc = `${pkg.description} ${pkg.upworkLink ? 'Order securely on Upwork.' : 'Secure checkout via Payoneer.'} ${pkg.deliveryDays} delivery, ${pkg.revisions} included.`;
 
   return (
     <>
@@ -498,7 +503,7 @@ function CheckoutPage() {
               </FadeIn>
             </div>
 
-            {/* ── RIGHT: Sticky Order Card ── */}
+{/* ── RIGHT: Sticky Order Card ── */}
             <FadeIn delay={0.1} y={20}>
               <div className="lg:sticky lg:top-24 flex flex-col gap-4">
 
@@ -546,21 +551,23 @@ function CheckoutPage() {
                         <MessageCircle className="w-5 h-5" /> Contact Us
                       </Link>
                     ) : (
-                      <a
-                        href={pkg.paymentLink}
+                      
+                        href={pkg.upworkLink || pkg.paymentLink}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full py-4 rounded-2xl font-black uppercase tracking-widest text-sm transition-all duration-300 flex items-center justify-center gap-2 glow-cyan-subtle hover:brightness-110 active:scale-[0.98]"
                         style={{ background: 'linear-gradient(135deg, #378ADD 0%, #1a5fa8 100%)', color: '#fff' }}
                       >
-                        <Lock className="w-4 h-4" /> Proceed to Secure Checkout
+                        <Lock className="w-4 h-4" /> {pkg.upworkLink ? 'Order on Upwork' : 'Proceed to Secure Checkout'}
                       </a>
                     )}
 
                     {!pkg.isContact && (
                       <div className="flex items-center justify-center gap-2 mt-3">
                         <ShieldCheck className="w-3.5 h-3.5 text-white/30" />
-                        <span className="text-white/30 text-xs">Powered by Payoneer — 256-bit SSL</span>
+                        <span className="text-white/30 text-xs">
+                          {pkg.upworkLink ? 'Secured by Upwork Payment Protection' : 'Powered by Payoneer — 256-bit SSL'}
+                        </span>
                       </div>
                     )}
                   </div>
