@@ -551,7 +551,7 @@ function CheckoutPage() {
                         <MessageCircle className="w-5 h-5" /> Contact Us
                       </Link>
                     ) : (
-                      
+                      <a
                         href={pkg.upworkLink || pkg.paymentLink}
                         target="_blank"
                         rel="noopener noreferrer"
