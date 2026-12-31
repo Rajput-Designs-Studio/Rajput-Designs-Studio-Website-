@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
+@font-face { font-family: "Kanit"; font-weight: 300; font-display: swap; src: url("/fonts/kanit-300.woff2") format("woff2"); }
+@font-face { font-family: "Kanit"; font-weight: 400; font-display: swap; src: url("/fonts/kanit-400.woff2") format("woff2"); }
+@font-face { font-family: "Kanit"; font-weight: 500; font-display: swap; src: url("/fonts/kanit-500.woff2") format("woff2"); }
+@font-face { font-family: "Kanit"; font-weight: 600; font-display: swap; src: url("/fonts/kanit-600.woff2") format("woff2"); }
+@font-face { font-family: "Kanit"; font-weight: 700; font-display: swap; src: url("/fonts/kanit-700.woff2") format("woff2"); }
+@font-face { font-family: "Kanit"; font-weight: 900; font-display: swap; src: url("/fonts/kanit-900.woff2") format("woff2"); }
 
 @tailwind base;
 @tailwind components;
@@ -12,6 +17,12 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -80,6 +91,35 @@ body {
 
 .glow-text-cyan {
   text-shadow: 0 0 18px rgba(55, 138, 221, 0.6), 0 0 40px rgba(55, 138, 221, 0.2);
+}
+
+/* Full-screen windows and the phone menu fade in */
+.site-modal[open] {
+  animation: fade-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* Project cards on the homepage shrink a little while they scroll up. Browsers without view-timeline skip this. */
+@keyframes stack-card {
+  from { scale: 1; }
+  to { scale: var(--scrolled-scale); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-card-box {
+      view-timeline: --card;
+    }
+
+    .stack-card {
+      animation: stack-card linear both;
+      animation-timeline: --card;
+      animation-range: cover 0% cover 85vh;
+    }
+  }
 }
 
 ::-webkit-scrollbar {

@@ -1,21 +1,32 @@
 {
+  "buildCommand": "npm run build",
   "outputDirectory": "../../dist/apps/web",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "rajputdesignsstudio.com" }],
       "destination": "https://www.rajputdesignsstudio.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/checkout/:plan(starter|professional|premium|custom)",
+      "destination": "/pricing",
+      "permanent": true
     }
-  ],
-  "rewrites": [
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(images|icons|fonts)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
       ]
     },
     {

@@ -1,15 +1,12 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import Seo from '@/components/Seo.jsx';
 
 export default function NotFoundPage() {
   return (
     <>
-      <Helmet>
-        <title>Page Not Found — Rajput Designs Studio</title>
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
-      <div
+      <Seo title="Page Not Found — Rajput Designs Studio" noIndex />
+      <main
         className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
         style={{ background: 'linear-gradient(135deg, #031e3d 0%, #042C53 100%)' }}
       >
@@ -24,11 +21,11 @@ export default function NotFoundPage() {
         </p>
         <Link
           to="/"
-          className="px-8 py-4 rounded-full font-bold uppercase tracking-wider text-[#042C53] bg-white hover:bg-[#378ADD] hover:text-white transition-all duration-300"
+          className="px-8 py-4 rounded-full font-bold uppercase tracking-wider text-[#042C53] bg-white hover:bg-[#2874C0] hover:text-white transition-all duration-300"
         >
           Back to Home
         </Link>
-      </div>
+      </main>
     </>
   );
 }
