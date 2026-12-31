@@ -19,7 +19,7 @@ function ServiceCard({ service, index }) {
 
         <div className="flex flex-col gap-3 justify-center">
           <h3
-            className="text-white font-semibold uppercase tracking-wide group-hover:text-[hsl(var(--primary))] transition-colors"
+            className="text-white font-semibold uppercase tracking-wide group-hover:text-[#85B7EB] transition-colors"
             style={{ fontSize: 'clamp(1rem, 2.5vw, 2rem)' }}
           >
             {service.name}

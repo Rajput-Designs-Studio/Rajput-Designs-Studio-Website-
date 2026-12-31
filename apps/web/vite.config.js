@@ -217,6 +217,7 @@ if (window.navigation && window.self !== window.top) {
 
 const addTransformIndexHtml = {
 	name: 'add-transform-index-html',
+	apply: 'serve', // only for the Horizons editor (npm run dev), never on the live site
 	transformIndexHtml(html) {
 		const tags = [
 			{
