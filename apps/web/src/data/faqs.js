@@ -64,7 +64,7 @@ export const pricingFaqs = [
   },
   {
     question: 'Do you offer refunds?',
-    answer: "We require a 50% non-refundable deposit to begin work. If you choose to cancel the project before completion, you won't be billed for the remaining 50%, but the initial deposit covers the time and resources already invested.",
+    answer: 'You pay the full price before we start. If you cancel before the project is finished, we refund 50%. The other half covers the time and resources already invested.',
   },
   {
     question: 'What files will I receive at the end?',
