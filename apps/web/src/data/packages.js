@@ -158,6 +158,9 @@ export const packages = [
   },
 ];
 
+// Shown on the pricing page and next to the order button
+export const refundRule = 'If you cancel before the project is finished, we refund 50%.';
+
 export const getPackage = (slug) => packages.find((pkg) => pkg.slug === slug);
 export const priceOf = (slug) => `$${getPackage(slug).price}`;
 export const shortName = (pkg) => pkg.name.replace(/ Package$/, '');

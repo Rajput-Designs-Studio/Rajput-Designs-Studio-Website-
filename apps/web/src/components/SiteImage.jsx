@@ -1,7 +1,7 @@
 import React from 'react';
 import pictureSizes from '@/data/pictureSizes.js';
 
-const SMALLER_WIDTHS = [160, 480, 800];
+const SMALLER_WIDTHS = [160, 480, 800, 1280];
 
 // Shows a picture and lets the browser download the smallest version that still looks sharp.
 // sizes says how wide the picture's box is on the page. If the box has a fixed height, give that too (maxHeight, in

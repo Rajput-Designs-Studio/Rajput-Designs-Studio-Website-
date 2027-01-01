@@ -22,6 +22,8 @@ import { homeData } from '@/lib/structuredData.js';
 const title = `Rajput Designs Studio — Freelance Graphic Designer Pakistan | Logo ${priceOf('logo-design')} · Branding ${priceOf('full-branding')}`;
 const description = `Professional freelance graphic designer in Pakistan — logo design ${priceOf('logo-design')}, menu design ${priceOf('menu-design')}, full branding ${priceOf('full-branding')}. Fast delivery, 100% satisfaction. Trusted by clients worldwide.`;
 
+const heroButton = 'px-7 py-3.5 rounded-full border-2 font-bold uppercase tracking-wider transition-colors duration-300';
+
 const decoration = (src, side, x, delay) => (
   <FadeIn delay={delay} x={x} y={0} duration={0.9} className={`hidden md:block absolute top-[5%] ${side}`}>
     <div className="glass-panel p-4 rounded-2xl">
@@ -47,7 +49,7 @@ function HomePage() {
 
         <main>
           {/* ── HERO ── */}
-          <section id="hero" className="h-screen flex flex-col items-center justify-center overflow-x-clip px-4" style={{ background: 'linear-gradient(135deg, #031e3d 0%, #042C53 40%, #0C3A6B 70%, #042C53 100%)' }}>
+          <section id="hero" className="min-h-[78svh] md:min-h-screen py-16 flex flex-col items-center justify-center overflow-x-clip px-4" style={{ background: 'linear-gradient(135deg, #031e3d 0%, #042C53 40%, #0C3A6B 70%, #042C53 100%)' }}>
             <div className="max-w-6xl mx-auto text-center">
               <Magnet padding={200} strength={1} activeTransition="transform 0.3s ease-out" inactiveTransition="transform 0.6s ease-in-out">
                 <h1
@@ -64,6 +66,14 @@ function HomePage() {
                   Professional graphic designer — logo design, brand identity, social media graphics &amp; UI/UX for clients worldwide.
                 </p>
               </Magnet>
+              <div className="mt-10 flex flex-wrap justify-center gap-4">
+                <Link to="/portfolio-gallery" className={`${heroButton} bg-white text-[#042C53] border-white hover:bg-[#85B7EB] hover:border-[#85B7EB]`}>
+                  See my work
+                </Link>
+                <Link to="/pricing" className={`${heroButton} text-white border-white/80 hover:bg-white hover:text-[#042C53]`}>
+                  View prices
+                </Link>
+              </div>
             </div>
           </section>
 

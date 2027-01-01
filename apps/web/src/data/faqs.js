@@ -1,7 +1,7 @@
 // Questions and answers for the homepage and the pricing page.
 // Prices, delivery times and revision counts come from packages.js, so they can never disagree with the packages.
 
-import { getPackage, priceOf, revisionsText, lowestPrice, highestPrice, pricesInWords, deliveryInWords, revisionsInWords } from './packages.js';
+import { getPackage, priceOf, revisionsText, lowestPrice, highestPrice, pricesInWords, deliveryInWords, revisionsInWords, refundRule } from './packages.js';
 import { EMAIL, PHONE } from './site.js';
 
 const filesAnswer = 'Every package includes the source files. The other formats depend on the package: a logo comes as PNG, SVG, PDF and AI, a menu as a print-ready PDF, and banners as PNG. Website designs are delivered as Figma or PSD files.';
@@ -64,7 +64,7 @@ export const pricingFaqs = [
   },
   {
     question: 'Do you offer refunds?',
-    answer: 'You pay the full price before we start. If you cancel before the project is finished, we refund 50%. The other half covers the time and resources already invested.',
+    answer: `You pay the full price before we start. ${refundRule} The other half covers the time and resources already invested.`,
   },
   {
     question: 'What files will I receive at the end?',

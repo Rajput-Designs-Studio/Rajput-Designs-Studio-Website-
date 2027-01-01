@@ -42,7 +42,7 @@ const SampleLabel = ({ className }) => (
 
 // Featured package: a wide banner across the whole row
 const FeaturedPackage = ({ pkg }) => (
-  <div className="bg-[#042C53] border-2 border-[hsl(var(--primary))] glow-cyan rounded-3xl relative overflow-hidden flex flex-col md:flex-row">
+  <div id={pkg.slug} className="scroll-mt-28 bg-[#042C53] border-2 border-[hsl(var(--primary))] glow-cyan rounded-3xl relative overflow-hidden flex flex-col md:flex-row">
     {pkg.badge && (
       <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-[#2874C0] text-white text-xs font-bold uppercase tracking-wider py-1.5 px-4 rounded-full glow-cyan-subtle z-10 pointer-events-none">
         {pkg.badge}
@@ -84,7 +84,7 @@ const FeaturedPackage = ({ pkg }) => (
 );
 
 const PackageCard = ({ pkg, eager }) => (
-  <div className="h-full flex flex-col p-5 sm:p-7 rounded-3xl relative transition-all duration-300 bg-white/90 border border-[#B5D4F4] hover:border-[hsl(var(--primary))] shadow-sm hover:shadow-md">
+  <div id={pkg.slug} className="scroll-mt-28 h-full flex flex-col p-5 sm:p-7 rounded-3xl relative transition-all duration-300 bg-white/90 border border-[#B5D4F4] hover:border-[hsl(var(--primary))] shadow-sm hover:shadow-md">
     {pkg.badge && (
       <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#2874C0] text-white text-xs font-bold uppercase tracking-wider py-1.5 px-4 rounded-full glow-cyan-subtle z-10">
         {pkg.badge}

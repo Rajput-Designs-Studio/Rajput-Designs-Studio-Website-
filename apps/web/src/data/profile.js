@@ -4,11 +4,12 @@ import { getPackage, revisionsText } from './packages.js';
 
 const logo = getPackage('logo-design');
 
+// package: the package on the pricing page that the card leads to
 export const services = [
-  { number: '01', name: 'Logo Design', description: `Professional logo design with 3 original concepts, ${revisionsText(logo)}, and all file formats — PNG, SVG, AI, PDF with transparent background. Delivered in ${logo.delivery}.` },
-  { number: '02', name: 'Brand Identity', description: 'Complete brand identity design including logo, color palette, typography, business card, letterhead, and brand guidelines. Build a cohesive professional brand from scratch.' },
-  { number: '03', name: 'Social Media Design', description: 'Custom social media graphics, posts, stories, and cover images designed to build brand consistency and grow your audience on Instagram, Facebook, and LinkedIn.' },
-  { number: '04', name: 'Menu & Print Design', description: 'Restaurant menus, promotional posters, flyers, banners, and standees crafted with bold typography and strategic layout. Print-ready files for both digital and physical use.' },
+  { number: '01', name: 'Logo Design', package: 'logo-design', description: `Professional logo design with 3 original concepts, ${revisionsText(logo)}, and all file formats — PNG, SVG, AI, PDF with transparent background. Delivered in ${logo.delivery}.` },
+  { number: '02', name: 'Brand Identity', package: 'full-branding', description: 'Complete brand identity design including logo, color palette, typography, business card, letterhead, and brand guidelines. Build a cohesive professional brand from scratch.' },
+  { number: '03', name: 'Social Media Design', package: 'promotion-poster', description: 'Custom social media graphics, posts, stories, and cover images designed to build brand consistency and grow your audience on Instagram, Facebook, and LinkedIn.' },
+  { number: '04', name: 'Menu & Print Design', package: 'menu-design', description: 'Restaurant menus, promotional posters, flyers, banners, and standees crafted with bold typography and strategic layout. Print-ready files for both digital and physical use.' },
 ];
 
 export const skills = [

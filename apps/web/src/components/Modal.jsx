@@ -29,7 +29,7 @@ const Modal = ({ label, className, onClose, onStep, children }) => {
       ref={dialog}
       onClose={onClose}
       aria-label={label}
-      className={`site-modal fixed inset-0 m-0 w-screen max-w-none max-h-none p-0 open:flex ${className}`}
+      className={`site-modal overscroll-contain fixed inset-0 m-0 w-screen max-w-none max-h-none p-0 open:flex ${className}`}
       style={{ height: '100dvh' }}
     >
       {children(close)}

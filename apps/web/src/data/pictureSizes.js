@@ -1,5 +1,5 @@
 // Width and height of the pictures in public/images/projects that also exist in smaller versions
-// (name-160.webp, name-480.webp, name-800.webp). Browsers then download only the size they need.
+// (name-160.webp, name-480.webp, name-800.webp, name-1280.webp). Browsers then download only the size they need.
 // A picture that is not listed here still works: it is simply shown in its one size.
 export default {
   '/images/projects/billboard-mockup.webp': [1000, 750],
@@ -31,12 +31,12 @@ export default {
   '/images/projects/company-profile-26.webp': [1280, 720],
   '/images/projects/danis-fast-food-burger-combo.webp': [1080, 1350],
   '/images/projects/danis-fast-food-family-deal.webp': [1587, 2245],
-  '/images/projects/danis-fast-food-menu-1.webp': [1236, 800],
-  '/images/projects/danis-fast-food-menu-2.webp': [1236, 800],
+  '/images/projects/danis-fast-food-menu-1.webp': [2400, 1553],
+  '/images/projects/danis-fast-food-menu-2.webp': [2400, 1553],
   '/images/projects/danis-fast-food-two-large-pizza.webp': [1080, 1920],
   '/images/projects/danis-fast-food-two-small-pizza.webp': [1080, 1350],
-  '/images/projects/multi-page-menu-1.webp': [1136, 800],
-  '/images/projects/multi-page-menu-2.webp': [1136, 800],
+  '/images/projects/multi-page-menu-1.webp': [2400, 1690],
+  '/images/projects/multi-page-menu-2.webp': [2400, 1691],
   '/images/projects/pakola-packaging-1.webp': [1067, 800],
   '/images/projects/pakola-packaging-2.webp': [822, 800],
   '/images/projects/papers-game-login.webp': [430, 932],

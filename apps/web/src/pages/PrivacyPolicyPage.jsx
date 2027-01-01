@@ -57,8 +57,7 @@ function PrivacyPolicyPage() {
           <Part title="What you send us">
             <p>
               The contact form asks for your name, your email address and your message. The order form asks for your
-              name, your email address, your business name and the details of your project. Your WhatsApp number is
-              optional.
+              name, your email address and what you need.
             </p>
             <p>
               We use these details to answer you and to do the work you order. Both forms are sent through{' '}
