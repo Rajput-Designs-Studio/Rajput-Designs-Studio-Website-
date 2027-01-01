@@ -14,12 +14,16 @@ export const projects = [
     description: "High-converting social media post designs engineered with strategic visual hierarchy, engaging graphic layouts, and brand-consistent aesthetics to maximize audience engagement across platforms.",
     share: '/images/share/project-1.jpg',
     images: [
+      '/images/projects/danis-fast-food-burger-combo.webp',
+      '/images/projects/danis-fast-food-two-small-pizza.webp',
+      '/images/projects/danis-fast-food-family-deal.webp',
+      '/images/projects/danis-fast-food-two-large-pizza.webp',
       '/images/projects/social-media-posts-1.webp',
       '/images/projects/social-media-posts-2.webp',
     ],
     role: 'Graphic Designer',
     year: '2026',
-    client: "lavish"
+    client: "Dani's Fast Food and Lavish"
   },
   {
     id: 2,
@@ -38,12 +42,18 @@ export const projects = [
   {
     id: 3,
     number: '03',
-    name: "UNO Game App UI/UX Design",
+    name: "Paper's Game App UI/UX Design",
     category: 'UI/UX App Design',
-    description: "Comprehensive UI/UX design for a multiplayer card game application. Features vibrant 3D environments, intuitive game flow, engaging user interface, and seamless multiplayer experience. Includes lobby screens, game selection, gameplay mechanics, and social features with careful attention to user experience and visual hierarchy.",
-    images: [],
+    description: "UI/UX design for a mobile game app. It covers the welcome screen, the sign-up form and the login. Bright colours, gems, gold and silver bars, and big game-style buttons make the first steps easy.",
+    share: '/images/share/project-3.jpg',
+    images: [
+      '/images/projects/papers-game-overview.webp',
+      '/images/projects/papers-game-welcome.webp',
+      '/images/projects/papers-game-sign-up.webp',
+      '/images/projects/papers-game-login.webp',
+    ],
     role: 'UI/UX Designer',
-    year: '2025',
+    year: '2024',
     client: 'Game Development Project'
   },
   {
@@ -114,7 +124,7 @@ export const projects = [
     number: '08',
     name: "Company Profile Design",
     category: 'Company Profile Design',
-    description: "About Saddar Engineering Works Founded in 1993, Saddar Engineering Works has built over 30 years of trusted experience in mechanical and industrial engineering. We specialize in maintaining, repairing, and improving heavy machinery and hydraulic systems across multiple industries — proudly serving more than 5,000 clients across Pakistan with reliable, precision-driven service. Trusted by national and international brands including Toyota, Honda, and the Pakistan Army, our expertise spans automotive manufacturing, industrial plants, defense, tobacco machinery, and printing & packaging sectors. From precision turning and milling to hydraulic system diagnosis, gearbox overhauls, and custom metal fabrication — every job we take on is built on precision, integrity, and reliability. Because in mechanical engineering.",
+    description: "About Saddar Engineering Works Founded in 1993, Saddar Engineering Works has built over 30 years of trusted experience in mechanical and industrial engineering. We specialize in maintaining, repairing, and improving heavy machinery and hydraulic systems across multiple industries — proudly serving more than 5,000 clients across Pakistan with reliable, precision-driven service. Trusted by national and international brands including Toyota, Honda, and the Pakistan Army, our expertise spans automotive manufacturing, industrial plants, defense, tobacco machinery, and printing & packaging sectors. From precision turning and milling to hydraulic system diagnosis, gearbox overhauls, and custom metal fabrication — every job we take on is built on precision, integrity, and reliability.",
     share: '/images/share/project-8.jpg',
     images: [
       '/images/projects/company-profile-1.webp',

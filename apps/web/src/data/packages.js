@@ -17,8 +17,8 @@ export const packages = [
     description: 'Eye-catching social media & print posters',
     note: '2 Posters Included',
     images: [
-      '/images/projects/social-media-posts-1.webp',
-      '/images/projects/social-media-posts-2.webp',
+      '/images/projects/danis-fast-food-burger-combo.webp',
+      '/images/projects/danis-fast-food-family-deal.webp',
     ],
     features: ['2 Poster Designs', 'Social & Print Sizes Included', 'Source File (PSD/AI)'],
     payoneerLink: 'https://link.payoneer.com/Token?t=7F83BBEE046F4AB3B8A27A9C06F937CE&src=pl',
@@ -118,10 +118,11 @@ export const packages = [
     description: 'Posters + Banners + Social Media Kit',
     images: [
       '/images/projects/billboard-mockup.webp',
-      '/images/projects/social-media-posts-2.webp',
+      '/images/projects/danis-fast-food-two-small-pizza.webp',
+      '/images/projects/danis-fast-food-two-large-pizza.webp',
     ],
     features: ['5 Promotion Posters', '5 Banner Designs', 'Social Media Profile Kit', 'All Source Files', 'Priority Support'],
-    badge: 'Save 48%',
+    badge: 'Save 40%',
     payoneerLink: 'https://link.payoneer.com/Token?t=196DEB4930704FEC92430D2E97007B3B&src=pl',
     upworkLink: 'https://www.upwork.com/services/product/design-a-complete-marketing-design-bundle-that-covers-all-your-promotional-needs-2086466655217480365?ref=project_share',
     tagline: 'Posters + Banners + Social Media Kit — one price for everything.',
@@ -137,7 +138,7 @@ export const packages = [
     icon: '🎨',
     price: 100,
     delivery: '7–10 days',
-    revisions: null,
+    revisions: 5,
     description: 'Complete brand identity from scratch',
     images: [
       '/images/projects/saddar-engineering-works-business-card-2.webp',
