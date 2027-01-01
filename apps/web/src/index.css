@@ -5,6 +5,9 @@
 @font-face { font-family: "Kanit"; font-weight: 700; font-display: swap; src: url("/fonts/kanit-700.woff2") format("woff2"); }
 @font-face { font-family: "Kanit"; font-weight: 900; font-display: swap; src: url("/fonts/kanit-900.woff2") format("woff2"); }
 
+/* Urdu letters. Only loaded where the class "urdu-letters" is used (the page about menu design). */
+@font-face { font-family: "Nastaliq Urdu"; font-weight: 500; font-display: swap; src: url("/fonts/noto-nastaliq-urdu.woff2") format("woff2"); unicode-range: U+600-6FF; }
+
 /* Arial stands in until Kanit has arrived, scaled so that it takes up the same room. Without this, headlines need more
    lines at first and the page jumps. Android's own font already has Kanit's width, so it needs no help.
    The sizes come from comparing the website's texts in both fonts. Medium text (500) is mostly in capitals, which
@@ -38,6 +41,10 @@ body {
   overflow-x: clip;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
+}
+
+.urdu-letters [lang="ur"] {
+  font-family: "Nastaliq Urdu", "Kanit", "Kanit Stand-in", sans-serif;
 }
 
 .hero-heading {

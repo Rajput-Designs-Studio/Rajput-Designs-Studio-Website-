@@ -5,6 +5,7 @@ import { SITE_NAME } from '@/data/site.js';
 const links = [
   { label: 'Projects', to: '/portfolio-gallery' },
   { label: 'Pricing', to: '/pricing' },
+  { label: 'Menu Design', to: '/restaurant-menu-design' },
   { label: 'Contact', to: '/#contact' },
   { label: 'Privacy Policy', to: '/privacy-policy' },
 ];

@@ -15,6 +15,7 @@ export const llmsText = () => `# ${SITE_NAME}
 ${link('Home', '/', 'services, client reviews, questions and answers, contact form')}
 ${link('Projects', '/portfolio-gallery', 'design work with pictures')}
 ${link('Pricing', '/pricing', 'all packages with prices, delivery times and revisions')}
+${link('Restaurant Menu Design', '/restaurant-menu-design', 'menus in Urdu and English with pictures, price and questions')}
 ${link('Privacy Policy', '/privacy-policy', 'which data this website collects')}
 
 ## Packages

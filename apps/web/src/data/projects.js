@@ -5,6 +5,7 @@ export const WIDE_FORMAT_CATEGORIES = ['Billboard Designs', 'Business Card'];
 // Pictures live in public/images/projects. To add one, copy it there and write its address under images,
 // for example '/images/projects/my-poster.webp'. A project without pictures shows "Pictures coming soon".
 // share (optional) is the picture people see when the project is posted on social media: a JPEG or PNG.
+// offer (optional) is the page behind the button below the pictures. Without it, the button leads to the prices.
 export const projects = [
     {
     id: 1,
@@ -71,7 +72,8 @@ export const projects = [
     ],
     role: 'Graphic Designer',
     year: '2026',
-    client: "Dani Fast Food & Nabi Food Point"
+    client: "Dani's Fast Food & Nawabi Foods",
+    offer: { to: '/restaurant-menu-design', label: 'Menu Design and Price' }
   },
   {
     id: 5,

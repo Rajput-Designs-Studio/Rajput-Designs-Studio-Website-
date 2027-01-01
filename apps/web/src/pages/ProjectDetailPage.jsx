@@ -25,6 +25,7 @@ function ProjectDetailPage() {
   const project = projects[currentIndex];
   const prevProject = projects[currentIndex - 1];
   const nextProject = projects[currentIndex + 1];
+  const offer = project.offer || { to: '/pricing', label: 'View Pricing' };
   const path = `/project/${project.id}`;
 
   return (
@@ -160,10 +161,10 @@ function ProjectDetailPage() {
                 <p className="text-[#85B7EB] font-light text-base sm:text-lg">Get a similar design for your brand. Clear, upfront pricing — no surprises.</p>
               </div>
               <Link
-                to="/pricing"
+                to={offer.to}
                 className="px-8 py-4 rounded-full border-2 border-[hsl(var(--primary))] text-white font-bold uppercase tracking-wider hover:bg-[#2874C0] transition-all duration-300 whitespace-nowrap flex items-center gap-2 group"
               >
-                View Pricing
+                {offer.label}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>

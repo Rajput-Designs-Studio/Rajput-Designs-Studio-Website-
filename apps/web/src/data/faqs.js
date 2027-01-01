@@ -1,7 +1,7 @@
-// Questions and answers for the homepage and the pricing page.
+// Questions and answers for the homepage, the pricing page and the page about menu design.
 // Prices, delivery times and revision counts come from packages.js, so they can never disagree with the packages.
 
-import { getPackage, priceOf, revisionsText, lowestPrice, highestPrice, pricesInWords, deliveryInWords, revisionsInWords, refundRule } from './packages.js';
+import { getPackage, priceOf, rupeesOf, revisionsText, lowestPrice, highestPrice, pricesInWords, deliveryInWords, revisionsInWords, refundRule } from './packages.js';
 import { EMAIL, PHONE } from './site.js';
 
 const filesAnswer = 'Every package includes the source files. The other formats depend on the package: a logo comes as PNG, SVG, PDF and AI, a menu as a print-ready PDF, and banners as PNG. Website designs are delivered as Figma or PSD files.';
@@ -17,7 +17,7 @@ export const homeFaqs = [
   },
   {
     question: 'What graphic design services do you offer?',
-    answer: 'Services include logo design, full brand identity, social media graphics, restaurant menu design, promotion posters, banner design, website UI design, and complete branding packages.',
+    answer: 'Services include logo design, full brand identity, social media graphics, restaurant menu design in Urdu and English, promotion posters, banner design, website UI design, and complete branding packages.',
   },
   {
     question: 'Do you offer affordable graphic design packages?',
@@ -73,5 +73,40 @@ export const pricingFaqs = [
   {
     question: 'Can I upgrade my package later?',
     answer: 'Absolutely! If you start with a smaller package and realize you need more assets, we can easily upgrade your project scope and adjust the pricing accordingly.',
+  },
+];
+
+export const menuFaqs = [
+  {
+    question: 'Can you design my menu in Urdu?',
+    answer: 'Yes. We design menus in Urdu, in English or with both languages. The Urdu menu on this page was made for Nawabi Foods, a family restaurant.',
+  },
+  {
+    question: 'How much does a menu design cost?',
+    answer: `The Menu Design Package costs ${priceOf('menu-design')}, about ${rupeesOf('menu-design')}. It covers up to 2 pages, 2 design concepts, ${revisionsText(getPackage('menu-design'))}, a print-ready PDF and the source file.`,
+  },
+  {
+    question: 'How long does it take?',
+    answer: `We deliver your menu ${getPackage('menu-design').delivery} after your payment.`,
+  },
+  {
+    question: 'What if my menu has more than 2 pages?',
+    answer: 'Send us your dishes or a photo of your old menu on WhatsApp. We tell you the price before you order.',
+  },
+  {
+    question: 'What do you need from me?',
+    answer: 'Your dishes with their prices, your logo, and the phone number and address for the menu. If you have an old menu, a clear photo of it is a good start.',
+  },
+  {
+    question: 'Do you also print the menu?',
+    answer: 'No, the price covers the design only. You get a print-ready PDF that you can take to a print shop near you.',
+  },
+  {
+    question: 'Can I change dishes and prices later?',
+    answer: 'Yes. You also get the source file, so your menu can be changed whenever your dishes or prices change.',
+  },
+  {
+    question: 'How do I pay?',
+    answer: `You pay the full price before we start. We send you the payment link by email. ${refundRule}`,
   },
 ];

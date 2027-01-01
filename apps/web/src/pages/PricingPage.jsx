@@ -121,6 +121,11 @@ const PackageCard = ({ pkg, eager }) => (
         </li>
       ))}
     </ul>
+    {pkg.page && (
+      <Link to={pkg.page.to} className="self-start py-1 mb-4 text-sm font-semibold text-[#185FA5] underline underline-offset-4 hover:text-[#042C53]">
+        {pkg.page.label}
+      </Link>
+    )}
     <div className="flex flex-col gap-2">
       <Link
         to={`/order/${pkg.slug}`}

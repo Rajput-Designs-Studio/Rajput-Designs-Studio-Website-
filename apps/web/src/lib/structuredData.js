@@ -97,6 +97,29 @@ const designer = {
   sameAs: profiles,
 };
 
+const questions = (faqs) =>
+  faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  }));
+
+// The questions and answers of one page
+export const faqData = (faqs) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions(faqs) });
+
+// One service with its price, for a page about a single package
+export const serviceData = ({ name, description, path, images, pkg }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  url: fullUrl(path),
+  image: images.map(fullUrl),
+  provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  areaServed,
+  offers: { '@type': 'Offer', price: String(pkg.price), priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+});
+
 export const homeData = ({ title, description }) => ({
   '@context': 'https://schema.org',
   '@graph': [
@@ -127,11 +150,7 @@ export const homeData = ({ title, description }) => ({
     {
       '@type': 'FAQPage',
       '@id': id('faq'),
-      mainEntity: homeFaqs.map(({ question, answer }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
-      })),
+      mainEntity: questions(homeFaqs),
     },
   ],
 });

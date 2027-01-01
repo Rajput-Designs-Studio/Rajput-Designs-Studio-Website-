@@ -19,7 +19,7 @@ const serverDir = path.join(root, 'node_modules/.prerender'); // temporary, remo
 process.chdir(root);
 
 // Pages for Google: these are also listed in sitemap.xml
-const publicPages = ['/', '/portfolio-gallery', '/pricing', '/privacy-policy', ...projects.map(({ id }) => `/project/${id}`)];
+const publicPages = ['/', '/portfolio-gallery', '/pricing', '/restaurant-menu-design', '/privacy-policy', ...projects.map(({ id }) => `/project/${id}`)];
 const orderPages = packages.flatMap(({ slug }) => [`/order/${slug}`, `/checkout/${slug}`]);
 
 await build({ build: { outDir } });

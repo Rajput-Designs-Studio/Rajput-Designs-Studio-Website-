@@ -5,6 +5,7 @@ import SiteFooter from './components/SiteFooter.jsx';
 import HomePage from './pages/HomePage.jsx';
 import PortfolioGalleryPage from './pages/PortfolioGalleryPage.jsx';
 import PricingPage from './pages/PricingPage.jsx';
+import MenuDesignPage from './pages/MenuDesignPage.jsx';
 import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
 import OrderFormPage from './pages/OrderFormPage.jsx';
@@ -21,6 +22,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/portfolio-gallery" element={<PortfolioGalleryPage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/restaurant-menu-design" element={<MenuDesignPage />} />
         <Route path="/checkout/:slug" element={<CheckoutPage />} />
         <Route path="/order/:slug" element={<OrderFormPage />} />
         <Route path="/order-received" element={<OrderReceivedPage />} />

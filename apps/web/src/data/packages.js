@@ -5,6 +5,8 @@
 //   revisions  a number, 'Unlimited', or null when the package does not promise a number
 //   features   what is included, without the revisions and delivery time (those are added automatically)
 //   images     sample work: files from public/images, or full https:// addresses
+//   rupees     about the same price in Pakistani rupees. Only shown on the page about menu design.
+//   page       a page of its own about this package
 //   upworkLink where the package can be ordered on Upwork, only if its "Standard" offer has the same price there.
 //              Without it, the customer gets a payment link by email: such a link can be paid only once, so it is
 //              made for every single order and never stored here.
@@ -73,9 +75,11 @@ export const packages = [
     name: 'Menu Design Package',
     icon: '🍽️',
     price: 29,
+    rupees: 8000, // one dollar was 276 rupees on 1 January 2027
     delivery: '3–5 days',
     revisions: 3,
-    description: 'Professional restaurant & cafe menus',
+    description: 'Restaurant & cafe menus in Urdu or English',
+    page: { to: '/restaurant-menu-design', label: 'See menus in Urdu and English' },
     images: [
       '/images/projects/danis-fast-food-menu-1.webp',
       '/images/projects/danis-fast-food-menu-2.webp',
@@ -162,6 +166,7 @@ export const upworkHint = (pkg) => `Choose “Standard” for $${pkg.price} on U
 
 export const getPackage = (slug) => packages.find((pkg) => pkg.slug === slug);
 export const priceOf = (slug) => `$${getPackage(slug).price}`;
+export const rupeesOf = (slug) => `Rs ${getPackage(slug).rupees.toLocaleString('en')}`;
 export const shortName = (pkg) => pkg.name.replace(/ Package$/, '');
 export const revisionsText = (pkg) => (pkg.revisions ? `${pkg.revisions} revisions` : '');
 
