@@ -5,9 +5,10 @@ import FadeIn from '@/components/FadeIn.jsx';
 import Logo from '@/components/Logo.jsx';
 import Seo from '@/components/Seo.jsx';
 import NotFoundPage from '@/pages/NotFoundPage.jsx';
-import { getPackage, includedIn, orderLink, priceOf, revisionsText, shortName } from '@/data/packages.js';
+import { getPackage, includedIn, priceOf, revisionsText, shortName, upworkHint } from '@/data/packages.js';
 
 const LISTED_IN_SUMMARY = 4;
+const orderButton = 'w-full py-4 rounded-2xl font-black uppercase tracking-widest text-sm transition-all duration-300 flex items-center justify-center gap-2 glow-cyan-subtle bg-[#2874C0] text-white hover:bg-[#185FA5]';
 
 const Panel = ({ title, children }) => (
   <FadeIn y={20}>
@@ -24,23 +25,22 @@ function CheckoutPage() {
   if (!pkg) return <NotFoundPage />;
 
   const price = priceOf(slug);
-  const payOn = pkg.upworkLink ? 'Upwork' : 'Payoneer';
   const included = includedIn(pkg);
   const more = included.length - LISTED_IN_SUMMARY;
 
   const facts = [
     { icon: Clock, label: 'Delivery', value: pkg.delivery },
     pkg.revisions && { icon: RefreshCw, label: 'Revisions', value: revisionsText(pkg) },
-    { icon: ShieldCheck, label: 'Payment', value: `On ${payOn}` },
+    { icon: ShieldCheck, label: 'Payment', value: pkg.upworkLink ? 'On Upwork' : 'Card or bank transfer' },
   ].filter(Boolean);
 
   const steps = [
-    { title: 'Place Your Order', desc: `Complete your order securely on ${payOn}.` },
+    { title: 'Place Your Order', desc: pkg.upworkLink ? `Complete your order securely. ${upworkHint(pkg)}` : 'Fill in the short order form. We email you a payment link.' },
     ...pkg.steps,
   ];
 
   const promises = [
-    { icon: Lock, title: 'Secure Payment', text: `Encrypted checkout on ${payOn}` },
+    { icon: Lock, title: 'Secure Payment', text: pkg.upworkLink ? 'Encrypted checkout on Upwork' : 'With a payment link made for you' },
     { icon: Award, title: 'Quality Guaranteed', text: pkg.revisions ? `${revisionsText(pkg)} included` : 'Original work, made for your brand' },
     { icon: Zap, title: 'Fast Turnaround', text: `Delivered in ${pkg.delivery}` },
   ];
@@ -178,18 +178,19 @@ function CheckoutPage() {
                   <span className="text-white font-black text-2xl">{price}</span>
                 </div>
 
-                <a
-                  href={orderLink(pkg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-4 rounded-2xl font-black uppercase tracking-widest text-sm transition-all duration-300 flex items-center justify-center gap-2 glow-cyan-subtle bg-[#2874C0] text-white hover:bg-[#185FA5]"
-                >
-                  <Lock className="w-4 h-4" /> {pkg.upworkLink ? 'Order on Upwork' : 'Proceed to Secure Checkout'}
-                </a>
+                {pkg.upworkLink ? (
+                  <a href={pkg.upworkLink} target="_blank" rel="noopener noreferrer" className={orderButton}>
+                    <Lock className="w-4 h-4" /> Order on Upwork
+                  </a>
+                ) : (
+                  <Link to={`/order/${slug}`} className={orderButton}>
+                    Order Now
+                  </Link>
+                )}
 
                 <p className="flex items-center justify-center gap-2 mt-3 text-white/70 text-xs">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  {pkg.upworkLink ? 'Secured by Upwork Payment Protection' : 'Powered by Payoneer — 256-bit SSL'}
+                  {pkg.upworkLink ? upworkHint(pkg) : 'We email you a payment link'}
                 </p>
               </section>
 

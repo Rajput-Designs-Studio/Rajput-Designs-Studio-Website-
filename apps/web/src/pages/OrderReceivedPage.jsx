@@ -1,15 +1,20 @@
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Clock, CreditCard, Mail } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Clock, CreditCard, Mail, MessageCircle } from 'lucide-react';
 import Logo from '@/components/Logo.jsx';
 import Seo from '@/components/Seo.jsx';
-import { getPackage, orderLink, priceOf } from '@/data/packages.js';
-import { EMAIL } from '@/data/site.js';
+import { getPackage, priceOf, upworkHint } from '@/data/packages.js';
+import { EMAIL, socialLinks } from '@/data/site.js';
+
+const payButton = 'w-full py-4 px-4 rounded-xl font-bold uppercase tracking-wider bg-[#2874C0] text-white hover:bg-[#185FA5] transition-all duration-300 flex items-center justify-center gap-2 text-base mb-4 text-center';
 
 const OrderDetails = ({ pkg }) => {
   const price = priceOf(pkg.slug);
+  const askForLink = `Hi, I just ordered the ${pkg.name} (${price}). Please send me the payment link.`;
   const steps = [
-    { icon: <CreditCard className="w-5 h-5" />, title: 'Complete Your Payment', desc: pkg.upworkLink ? 'Complete your order on Upwork using the button below to confirm.' : 'Pay via Payoneer using the button below to confirm your order.' },
+    pkg.upworkLink
+      ? { icon: <CreditCard className="w-5 h-5" />, title: 'Complete Your Payment', desc: `Use the button below to confirm your order. ${upworkHint(pkg)}` }
+      : { icon: <CreditCard className="w-5 h-5" />, title: 'We Send Your Payment Link', desc: "You'll get it by email and can pay by card or bank transfer. Please check your spam folder too." },
     { icon: <CheckCircle2 className="w-5 h-5" />, title: 'We Confirm & Start', desc: "Once payment is confirmed, we'll send you a confirmation email and begin work." },
     { icon: <Mail className="w-5 h-5" />, title: 'Receive Your Design', desc: `Your completed design will be delivered within ${pkg.delivery} to your email.` },
   ];
@@ -57,15 +62,15 @@ const OrderDetails = ({ pkg }) => {
         </ol>
       </div>
 
-      <a
-        href={orderLink(pkg)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-full py-4 rounded-xl font-bold uppercase tracking-wider bg-[#2874C0] text-white hover:bg-[#185FA5] transition-all duration-300 flex items-center justify-center gap-2 text-base mb-4 text-center"
-      >
-        <CreditCard className="w-5 h-5" />
-        {pkg.upworkLink ? `Order ${price} on Upwork` : `Pay ${price} via Payoneer`}
-      </a>
+      {pkg.upworkLink ? (
+        <a href={pkg.upworkLink} target="_blank" rel="noopener noreferrer" className={payButton}>
+          <CreditCard className="w-5 h-5" /> Order {price} on Upwork
+        </a>
+      ) : (
+        <a href={`${socialLinks.WhatsApp}?text=${encodeURIComponent(askForLink)}`} target="_blank" rel="noopener noreferrer" className={payButton}>
+          <MessageCircle className="w-5 h-5" /> Get the link on WhatsApp
+        </a>
+      )}
     </>
   );
 };

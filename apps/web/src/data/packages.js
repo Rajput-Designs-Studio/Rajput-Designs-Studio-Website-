@@ -5,6 +5,9 @@
 //   revisions  a number, 'Unlimited', or null when the package does not promise a number
 //   features   what is included, without the revisions and delivery time (those are added automatically)
 //   images     sample work: files from public/images, or full https:// addresses
+//   upworkLink where the package can be ordered on Upwork, only if its "Standard" offer has the same price there.
+//              Without it, the customer gets a payment link by email: such a link can be paid only once, so it is
+//              made for every single order and never stored here.
 
 export const packages = [
   {
@@ -21,7 +24,6 @@ export const packages = [
       '/images/projects/danis-fast-food-family-deal.webp',
     ],
     features: ['2 Poster Designs', 'Social & Print Sizes Included', 'Source File (PSD/AI)'],
-    payoneerLink: 'https://link.payoneer.com/Token?t=7F83BBEE046F4AB3B8A27A9C06F937CE&src=pl',
     upworkLink: 'https://www.upwork.com/services/product/design-eye-catching-promotion-poster-design-social-print-2086457474462108149?ref=project_share',
     tagline: 'Eye-catching posters that stop the scroll.',
     about: 'Vibrant, high-impact poster designs for social media and print — built to grab attention and communicate your message instantly.',
@@ -41,8 +43,7 @@ export const packages = [
     note: '2 Sizes Included',
     images: ['/images/projects/saddar-engineering-works-billboard.webp'],
     features: ['2 Banner Sizes', '2 Design Concepts', 'PNG + Source Files'],
-    payoneerLink: 'https://link.payoneer.com/Token?t=652718AC5C65470F9A7A91F087928673&src=pl',
-    upworkLink: 'https://www.upwork.com/services/product/design-a-print-ready-billboard-or-large-format-design-for-your-business-2078781498614947974?ref=project_share',
+    // Not on Upwork for now, the prices there are different: https://www.upwork.com/services/product/design-a-print-ready-billboard-or-large-format-design-for-your-business-2078781498614947974?ref=project_share
     tagline: 'Web banners, social covers & digital ads — pixel-perfect.',
     about: 'Professional digital banners sized for your platform — websites, social media covers, and paid advertising formats.',
     steps: [
@@ -60,7 +61,6 @@ export const packages = [
     description: 'Professional logo that defines your brand',
     images: ['/images/projects/saddar-engineering-works-logo.webp'],
     features: ['3 Logo Concepts', 'All Formats (PNG, SVG, PDF, AI)', 'Transparent Background', 'Color + B&W Versions'],
-    payoneerLink: 'https://link.payoneer.com/Token?t=6BB2A2351861479BA30A7F3F0D27560B&src=pl',
     tagline: 'A professional logo that defines your brand identity.',
     about: 'Three distinct logo concepts crafted specifically for your brand, delivered in every format you need — print, web, and social media.',
     steps: [
@@ -81,8 +81,7 @@ export const packages = [
       '/images/projects/danis-fast-food-menu-2.webp',
     ],
     features: ['Up to 2 Pages / Sides', '2 Design Concepts', 'Print-Ready PDF + Source File'],
-    payoneerLink: 'https://link.payoneer.com/Token?t=70F9E889E35C4014ABBF1DC12E553DB6&src=pl',
-    upworkLink: 'https://www.upwork.com/services/product/design-a-restaurant-menu-design-ready-for-print-dain-s-fast-food-2079503514807451221?ref=project_share',
+    // Not on Upwork for now, the prices there are different: https://www.upwork.com/services/product/design-a-restaurant-menu-design-ready-for-print-dain-s-fast-food-2079503514807451221?ref=project_share
     tagline: 'Professional restaurant & café menus that sell.',
     about: 'Eye-catching, print-ready menus designed for restaurants, cafés, and food businesses. Delivered in PDF and editable source format.',
     steps: [
@@ -100,7 +99,6 @@ export const packages = [
     description: 'Modern, mobile-ready website UI design',
     images: ['/images/projects/portfolio-website-design.webp'],
     features: ['Up to 5 Pages', '2 Design Concepts', 'Mobile + Desktop Layouts', 'Figma / PSD Source Files'],
-    payoneerLink: 'https://link.payoneer.com/Token?t=BF3395283F8D4D0E91B96086B008923C&src=pl',
     tagline: 'Modern, mobile-ready website UI — built in Figma.',
     about: 'A clean, conversion-focused website design for up to 5 pages. Delivered as Figma and PSD source files, ready for development.',
     steps: [
@@ -123,7 +121,6 @@ export const packages = [
     ],
     features: ['5 Promotion Posters', '5 Banner Designs', 'Social Media Profile Kit', 'All Source Files', 'Priority Support'],
     badge: 'Save 40%',
-    payoneerLink: 'https://link.payoneer.com/Token?t=196DEB4930704FEC92430D2E97007B3B&src=pl',
     upworkLink: 'https://www.upwork.com/services/product/design-a-complete-marketing-design-bundle-that-covers-all-your-promotional-needs-2086466655217480365?ref=project_share',
     tagline: 'Posters + Banners + Social Media Kit — one price for everything.',
     about: 'The complete marketing design bundle — five posters, five banners, and a full social media profile kit, for less than ordering them one by one.',
@@ -147,7 +144,6 @@ export const packages = [
     features: ['Logo Design (3 Concepts)', 'Business Card Design', 'Letterhead & Envelope', 'Social Media Profile Kit', 'Brand Style Guide (Colors, Fonts)', 'All Source Files (AI/PSD)'],
     badge: 'Best Value',
     highlight: true,
-    payoneerLink: 'https://link.payoneer.com/Token?t=B3274606B1AD40B3A602352782B20DC5&src=pl',
     upworkLink: 'https://www.upwork.com/services/product/design-complete-brand-identity-for-your-business-2086473209180321288?ref=project_share',
     tagline: 'Complete brand identity built from scratch.',
     about: 'Everything your brand needs to look cohesive across every touchpoint — logo, stationery, social media kit, and a full brand style guide.',
@@ -161,11 +157,13 @@ export const packages = [
 // Shown on the pricing page and next to the order button
 export const refundRule = 'If you cancel before the project is finished, we refund 50%.';
 
+// Upwork opens with its cheapest offer, so customers need to know which one they ordered
+export const upworkHint = (pkg) => `Choose “Standard” for $${pkg.price} on Upwork.`;
+
 export const getPackage = (slug) => packages.find((pkg) => pkg.slug === slug);
 export const priceOf = (slug) => `$${getPackage(slug).price}`;
 export const shortName = (pkg) => pkg.name.replace(/ Package$/, '');
 export const revisionsText = (pkg) => (pkg.revisions ? `${pkg.revisions} revisions` : '');
-export const orderLink = (pkg) => pkg.upworkLink || pkg.payoneerLink;
 
 // The full "what's included" list shown on the pricing and checkout pages.
 export const includedIn = (pkg) => [

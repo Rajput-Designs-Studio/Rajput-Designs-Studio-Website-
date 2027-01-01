@@ -82,8 +82,8 @@ function PrivacyPolicyPage() {
 
           <Part title="Payments">
             <p>
-              You pay on Upwork or Payoneer. You enter your card or bank details there, not on this website, and the
-              privacy policy of that service applies.
+              You pay on Upwork or through a payment link that we send you. You enter your card or bank details there, not
+              on this website, and the privacy policy of that service applies.
             </p>
           </Part>
 

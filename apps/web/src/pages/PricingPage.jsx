@@ -28,11 +28,15 @@ const packageList = {
   })),
 };
 
-const PaymentLink = ({ pkg, className }) => (
-  <a href={pkg.payoneerLink} target="_blank" rel="noopener noreferrer" className={`text-center text-xs py-1 transition-colors ${className}`}>
-    Already ordered? Pay directly →
-  </a>
-);
+// The line below "Get Started": how this package is paid
+const PaymentNote = ({ pkg, className, hover }) =>
+  pkg.upworkLink ? (
+    <a href={pkg.upworkLink} target="_blank" rel="noopener noreferrer" className={`text-center text-xs py-1 transition-colors ${className} ${hover}`}>
+      Already ordered? Pay on Upwork →
+    </a>
+  ) : (
+    <p className={`text-center text-xs py-1 ${className}`}>Pay by card or bank transfer</p>
+  );
 
 const SampleLabel = ({ className }) => (
   <span className={`absolute text-[10px] text-white font-semibold uppercase tracking-widest bg-[#031e3d]/80 px-2 py-1 rounded-full pointer-events-none ${className}`}>
@@ -77,7 +81,7 @@ const FeaturedPackage = ({ pkg }) => (
         >
           Get Started
         </Link>
-        <PaymentLink pkg={pkg} className="text-white/80 hover:text-white" />
+        <PaymentNote pkg={pkg} className="text-white/80" hover="hover:text-white" />
       </div>
     </div>
   </div>
@@ -124,7 +128,7 @@ const PackageCard = ({ pkg, eager }) => (
       >
         Get Started
       </Link>
-      <PaymentLink pkg={pkg} className="w-full text-[#185FA5] hover:text-[#042C53]" />
+      <PaymentNote pkg={pkg} className="w-full text-[#185FA5]" hover="hover:text-[#042C53]" />
     </div>
   </div>
 );
